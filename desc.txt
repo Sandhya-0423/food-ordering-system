@@ -1,0 +1,576 @@
+give a python, html and css code for +-----------------+--------------+------+-----+-------------------+-------------------+
+| Field           | Type         | Null | Key | Default           | Extra             |
++-----------------+--------------+------+-----+-------------------+-------------------+
+| User_id         | int          | NO   | PRI | NULL              | auto_increment    |
+| full_name       | varchar(100) | NO   |     | NULL              |                   |
+| email           | varchar(100) | NO   | UNI | NULL              |                   |
+| password_hash   | varchar(255) | NO   |     | NULL              |                   |
+| phone           | varchar(15)  | YES  |     | NULL              |                   |
+| primary_address | text         | YES  |     | NULL              |                   |
+| created_at      | timestamp    | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++-----------------+--------------+------+-----+-------------------+-------------------+   
+ desc user_addresses;
++---------------+----------------------------------------------+------+-----+---------+----------------+
+| Field         | Type                                         | Null | Key | Default | Extra          |
++---------------+----------------------------------------------+------+-----+---------+----------------+
+| address_id    | int                                          | NO   | PRI | NULL    | auto_increment |
+| user_id       | int                                          | YES  | MUL | NULL    |                |
+| address_type  | enum('Home','Work','Hotel_Location','Other') | YES  |     | Home    |                |
+| address_line1 | varchar(255)                                 | NO   |     | NULL    |                |
+| city          | varchar(100)                                 | YES  |     | NULL    |                |
+| state         | varchar(100)                                 | YES  |     | NULL    |                |
+| zip_code      | varchar(10)                                  | YES  |     | NULL    |                |
+| is_default    | tinyint(1)                                   | YES  |     | 0       |                |
++---------------+----------------------------------------------+------+-----+---------+----------------+
+
+desc otps;
++------------+------------+------+-----+---------+----------------+
+| Field      | Type       | Null | Key | Default | Extra          |
++------------+------------+------+-----+---------+----------------+
+| otp_id     | int        | NO   | PRI | NULL    | auto_increment |
+| user_id    | int        | YES  | MUL | NULL    |                |
+| otp_code   | varchar(6) | YES  |     | NULL    |                |
+| expires_at | datetime   | YES  |     | NULL    |                |
+| is_used    | tinyint(1) | YES  |     | 0       |                |
++------------+------------+------+-----+---------+----------------+
+
+desc orders;
++---------------------+-----------------------------------------------------+------+-----+-------------------+-------------------+
+| Field               | Type                                                | Null | Key | Default           | Extra             |
++---------------------+-----------------------------------------------------+------+-----+-------------------+-------------------+
+| order_id            | int                                                 | NO   | PRI | NULL              | auto_increment    |
+| user_id             | int                                                 | YES  | MUL | NULL              |                   |
+| total_amount        | decimal(10,2)                                       | YES  |     | NULL              |                   |
+| order_status        | enum('pending','preparing','completed','cancelled') | YES  |     | pending           |                   |
+| order_date          | timestamp                                           | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| delivery_address_id | int                                                 | NO   |     | NULL              |                   |
+| customer_id         | int                                                 | NO   |     | NULL              |                   |
++---------------------+-----------------------------------------------------+------+-----+-------------------+-------------------+   
+desc cart;
++-------------------+---------------+------+-----+-------------------+-------------------+
+| Field             | Type          | Null | Key | Default           | Extra             |
++-------------------+---------------+------+-----+-------------------+-------------------+
+| cart_id           | int           | NO   | PRI | NULL              | auto_increment    |
+| user_id           | int           | NO   | MUL | NULL              |                   |
+| item_id           | int           | NO   | MUL | NULL              |                   |
+| quantity          | int           | YES  |     | 1                 |                   |
+| added_at          | timestamp     | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| price_at_addition | decimal(10,2) | NO   |     | NULL              |                   |
++-------------------+---------------+------+-----+-------------------+-------------------+
+
+desc wishlist;
++-------------+-----------+------+-----+-------------------+-------------------+
+| Field       | Type      | Null | Key | Default           | Extra             |
++-------------+-----------+------+-----+-------------------+-------------------+
+| wishlist_id | int       | NO   | PRI | NULL              | auto_increment    |
+| user_id     | int       | NO   | MUL | NULL              |                   |
+| item_id     | int       | NO   | MUL | NULL              |                   |
+| added_at    | timestamp | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++-------------+-----------+------+-----+-------------------+-------------------+
+
+desc hotels;
++------------+--------------+------+-----+---------+----------------+
+| Field      | Type         | Null | Key | Default | Extra          |
++------------+--------------+------+-----+---------+----------------+
+| hotel_id   | int          | NO   | PRI | NULL    | auto_increment |
+| user_id    | int          | YES  | MUL | NULL    |                |
+| hotel_name | varchar(100) | NO   |     | NULL    |                |
+| address    | text         | YES  |     | NULL    |                |
+| is_open    | tinyint(1)   | YES  |     | 1       |                |
++------------+--------------+------+-----+---------+----------------+
+
+ desc menu_items;
++--------------+---------------+------+-----+---------+----------------+
+| Field        | Type          | Null | Key | Default | Extra          |
++--------------+---------------+------+-----+---------+----------------+
+| items_id     | int           | NO   | PRI | NULL    | auto_increment |
+| hotel_id     | int           | YES  | MUL | NULL    |                |
+| item_name    | varchar(1100) | YES  |     | NULL    |                |
+| price        | decimal(10,2) | YES  |     | NULL    |                |
+| availability | tinyint(1)    | YES  |     | 1       |                |
++--------------+---------------+------+-----+---------+----------------+
+
+desc invoices;
++---------------+---------------+------+-----+-------------------+-------------------+
+| Field         | Type          | Null | Key | Default           | Extra             |
++---------------+---------------+------+-----+-------------------+-------------------+
+| invoice_id    | int           | NO   | PRI | NULL              | auto_increment    |
+| order_id      | int           | NO   | MUL | NULL              |                   |
+| user_id       | int           | NO   | MUL | NULL              |                   |
+| hotel_id      | int           | NO   | MUL | NULL              |                   |
+| subtotal      | decimal(10,2) | NO   |     | NULL              |                   |
+| tax_amount    | decimal(10,2) | YES  |     | 0.00              |                   |
+| delivery_fee  | decimal(10,2) | YES  |     | 0.00              |                   |
+| total_payable | decimal(10,2) | NO   |     | NULL              |                   |
+| billing_date  | timestamp     | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++---------------+---------------+------+-----+-------------------+-------------------+
+
+
+desc payments;
++----------------+-------------------------------------------------+------+-----+---------+----------------+
+| Field          | Type                                            | Null | Key | Default | Extra          |
++----------------+-------------------------------------------------+------+-----+---------+----------------+
+| payment_id     | int                                             | NO   | PRI | NULL    | auto_increment |
+| invoice_id     | int                                             | NO   | MUL | NULL    |                |
+| user_id        | int                                             | NO   | MUL | NULL    |                |
+| payment_method | enum('cash','credit_card','upi','wallet')       | NO   |     | NULL    |                |
+| transaction_id | varchar(100)                                    | YES  | UNI | NULL    |                |
+| payment_status | enum('pending','completed','failed','refunded') | YES  |     | pending |                |
+| paid_at        | datetime                                        | YES  |     | NULL    |                |
++----------------+-------------------------------------------------+------+-----+---------+----------------+
+
+
+desc delivery_staff_details;
++----------------+--------------------------------+------+-----+---------+----------------+
+| Field          | Type                           | Null | Key | Default | Extra          |
++----------------+--------------------------------+------+-----+---------+----------------+
+| staff_id       | int                            | NO   | PRI | NULL    | auto_increment |
+| user_id        | int                            | NO   | UNI | NULL    |                |
+| hotel_id       | int                            | NO   | MUL | NULL    |                |
+| aadhar_number  | varchar(12)                    | NO   | UNI | NULL    |                |
+| license_number | varchar(20)                    | NO   | UNI | NULL    |                |
+| vehicle_type   | enum('bike','scooter','cycle') | YES  |     | bike    |                |
+| is_verified    | tinyint(1)                     | YES  |     | 0       |                |
+| phone_number   | varchar(15)                    | YES  |     | NULL    |                |
++----------------+--------------------------------+------+-----+---------+----------------+
+
+desc categories;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| category_id | int         | NO   | PRI | NULL    | auto_increment |
+| name        | varchar(50) | NO   |     | NULL    |                |
+| items_id    | int         | YES  | MUL | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+
+desc food_items;
++--------------+---------------+------+-----+---------+----------------+
+| Field        | Type          | Null | Key | Default | Extra          |
++--------------+---------------+------+-----+---------+----------------+
+| item_id      | int           | NO   | PRI | NULL    | auto_increment |
+| category_id  | int           | YES  | MUL | NULL    |                |
+| name         | varchar(100)  | NO   |     | NULL    |                |
+| description  | text          | YES  |     | NULL    |                |
+| price        | decimal(10,2) | NO   |     | NULL    |                |
+| is_available | tinyint(1)    | YES  |     | 1       |                |
++--------------+---------------+------+-----+---------+----------------+
+
+desc order_items;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| order_item_id | int           | NO   | PRI | NULL    | auto_increment |
+| order_id      | int           | YES  | MUL | NULL    |                |
+| item_id       | int           | YES  | MUL | NULL    |                |
+| quantity      | int           | NO   |     | NULL    |                |
+| price_at_time | decimal(10,2) | YES  |     | NULL    |                |
+| user_id       | int           | YES  |     | NULL    |                |
++---------------+---------------+------+-----+---------+----------------+
+
+desc feedback;
++-----------------+------+------+-----+---------+----------------+
+| Field           | Type | Null | Key | Default | Extra          |
++-----------------+------+------+-----+---------+----------------+
+| feedback_id     | int  | NO   | PRI | NULL    | auto_increment |
+| order_id        | int  | YES  | MUL | NULL    |                |
+| customer_id     | int  | YES  | MUL | NULL    |                |
+| hotel_rating    | int  | YES  |     | NULL    |                |
+| delivery_rating | int  | YES  |     | NULL    |                |
+| comments        | text | YES  |     | NULL    |                |
++-----------------+------+------+-----+---------+----------------+  
+for this database with  4 types of hotel named with Divine desert, Meals on wheels, Bang on meals, Sanvi restaurant, 
+
+That’s a huge menu 👍 — instead of making it messy, I’ll give you **clean, realistic Indian hotel pricing** for all categories so you can directly use it in your project or database.
+
+💡 Prices are based on **mid-range restaurant (₹ in India)**
+
+---
+
+# 🥗 **Starters (₹ Prices)**
+
+* Paneer Tikka – ₹220
+* Chicken Tikka – ₹260
+* Hara Bhara Kebab – ₹180
+* Veg Spring Rolls – ₹160
+* Chicken Spring Rolls – ₹190
+* Gobi Manchurian – ₹180
+* Chilli Paneer – ₹200
+* Chilli Chicken – ₹240
+* Aloo Tikki – ₹120
+* Veg Cutlet – ₹140
+* Fish Fingers – ₹280
+* Chicken Lollipop – ₹260
+* Paneer Pakora – ₹180
+* Onion Pakora – ₹120
+* Mushroom Tikka – ₹200
+* Baby Corn Manchurian – ₹190
+* Cheese Balls – ₹180
+* Corn Cheese Nuggets – ₹170
+* Tandoori Chicken – ₹320
+* Seekh Kebab – ₹280
+* Reshmi Kebab – ₹300
+* Veg Manchurian Dry – ₹180
+* Prawn Tempura – ₹350
+* Crispy Corn – ₹160
+* Nachos with Cheese – ₹180
+* Garlic Bread – ₹140
+* Stuffed Mushrooms – ₹220
+* Veg Momos – ₹120
+* Chicken Momos – ₹150
+* Paneer Momos – ₹140
+* Samosa – ₹30
+* Keema Samosa – ₹50
+* Bread Roll – ₹40
+* Dahi Kebab – ₹220
+* Spinach Cheese Balls – ₹200
+* Jalapeno Poppers – ₹220
+* Chicken Nuggets – ₹180
+* Veg Nuggets – ₹150
+* Tandoori Broccoli – ₹240
+* Malai Paneer Tikka – ₹240
+* Afghani Chicken – ₹320
+* Fish Tikka – ₹300
+* Paneer 65 – ₹200
+* Chicken 65 – ₹240
+* Gobi 65 – ₹180
+* Crispy Potato Wedges – ₹140
+* Falafel – ₹180
+* Hummus with Pita – ₹220
+* Bruschetta – ₹200
+* Stuffed Paneer Rolls – ₹180
+
+---
+
+# 🧃 **Juices & Beverages (₹ Prices)**
+
+(Mostly ₹60–₹180 range)
+
+* Orange Juice – ₹100
+* Apple Juice – ₹120
+* Mango Juice – ₹120
+* Pineapple Juice – ₹100
+* Watermelon Juice – ₹80
+* Mosambi Juice – ₹90
+* Pomegranate Juice – ₹140
+* Grape Juice – ₹100
+* Carrot Juice – ₹90
+* Beetroot Juice – ₹90
+* Mixed Fruit Juice – ₹130
+* Lemon Juice – ₹60
+* Mint Lemonade – ₹80
+* Sweet Lime Soda – ₹90
+* Masala Soda – ₹80
+* Coconut Water – ₹70
+* Sugarcane Juice – ₹60
+* Banana Shake – ₹120
+* Mango Shake – ₹140
+* Strawberry Shake – ₹140
+* Chocolate Shake – ₹160
+* Vanilla Milkshake – ₹130
+* Oreo Shake – ₹160
+* Buttermilk – ₹50
+* Lassi Sweet – ₹80
+* Lassi Salted – ₹70
+* Mango Lassi – ₹120
+* Rose Milk – ₹100
+* Badam Milk – ₹140
+* Thandai – ₹150
+* Iced Tea – ₹100
+* Green Tea – ₹80
+* Black Coffee – ₹90
+* Cold Coffee – ₹140
+* Cappuccino – ₹150
+* Espresso – ₹120
+* Smoothie Bowl – ₹180
+* Kiwi Juice – ₹140
+* Papaya Juice – ₹100
+* Guava Juice – ₹100
+* Blueberry Smoothie – ₹180
+* Pineapple Mint Juice – ₹110
+* Ginger Lemon Juice – ₹90
+* Aloe Vera Juice – ₹120
+* Detox Green Juice – ₹150
+* Protein Shake – ₹200
+* Energy Drink – ₹120
+* Ice Lemon Tea – ₹100
+* Cold Cocoa – ₹150
+* Fruit Punch – ₹140
+
+---
+
+# 🍛 **Main Course (₹ Prices)**
+
+* Butter Chicken – ₹320
+* Paneer Butter Masala – ₹260
+* Dal Makhani – ₹220
+* Rajma Chawal – ₹180
+* Chole Bhature – ₹160
+* Veg Biryani – ₹220
+* Chicken Biryani – ₹260
+* Mutton Biryani – ₹320
+* Jeera Rice – ₹140
+* Fried Rice – ₹180
+* Veg Pulao – ₹160
+* Lemon Rice – ₹140
+* Curd Rice – ₹120
+* Sambar Rice – ₹140
+* Rasam Rice – ₹140
+* Veg Curry – ₹200
+* Kadai Paneer – ₹260
+* Palak Paneer – ₹240
+* Shahi Paneer – ₹260
+* Malai Kofta – ₹260
+* Mix Veg Curry – ₹200
+* Aloo Gobi – ₹180
+* Baingan Bharta – ₹200
+* Egg Curry – ₹200
+* Fish Curry – ₹300
+* Chicken Curry – ₹280
+* Mutton Curry – ₹340
+* Paneer Lababdar – ₹260
+* Dal Tadka – ₹180
+* Veg Kofta Curry – ₹240
+* Stuffed Capsicum – ₹220
+* Veg Khichdi – ₹140
+* Chicken Fried Rice – ₹220
+* Schezwan Noodles – ₹200
+* Hakka Noodles – ₹180
+* Veg Lasagna – ₹280
+* Pasta Alfredo – ₹260
+* Pasta Arrabbiata – ₹240
+* Margherita Pizza – ₹220
+* Farmhouse Pizza – ₹280
+* Paneer Pizza – ₹260
+* Chicken Pizza – ₹300
+* Tandoori Roti – ₹20
+* Butter Naan – ₹40
+* Garlic Naan – ₹50
+* Lachha Paratha – ₹50
+* Stuffed Paratha – ₹80
+* Idli Sambar – ₹80
+* Masala Dosa – ₹120
+* Uttapam – ₹120
+
+---
+
+# 🌮 **Chaats (₹ Prices)**
+
+* Pani Puri – ₹50
+* Sev Puri – ₹60
+* Bhel Puri – ₹60
+* Dahi Puri – ₹70
+* Papdi Chaat – ₹80
+* Aloo Chaat – ₹70
+* Samosa Chaat – ₹80
+* Ragda Pattice – ₹90
+* Pav Bhaji – ₹120
+* Vada Pav – ₹40
+* Dabeli – ₹50
+* Kachori Chaat – ₹80
+* Raj Kachori – ₹120
+* Corn Chaat – ₹70
+* Chana Chaat – ₹70
+* Fruit Chaat – ₹80
+* Sprouts Chaat – ₹90
+* Palak Patta Chaat – ₹100
+* Tikki Chaat – ₹90
+* Bread Chaat – ₹70
+* Paneer Chaat – ₹120
+* Cheese Chaat – ₹110
+* Jhal Muri – ₹60
+* Sukha Bhel – ₹60
+* Masala Puri – ₹60
+* Churmur Chaat – ₹70
+* Khasta Kachori – ₹60
+* Aloo Tikki – ₹60
+* Dahi Bhalla – ₹90
+* Golgappa Shots – ₹80
+* Cheese Pav Bhaji – ₹140
+* Butter Pav – ₹40
+* Bhalla Papdi – ₹90
+* Peas Chaat – ₹70
+* Dry Fruit Chaat – ₹120
+* Soya Chaat – ₹90
+* Tandoori Chaat – ₹110
+* Chinese Bhel – ₹90
+* Kurkure Chaat – ₹80
+* Nachos Chaat – ₹120
+* Paneer Tikka Chaat – ₹140
+* Mushroom Chaat – ₹120
+* Chilli Potato Chaat – ₹100
+* Matar Kulcha – ₹100
+* Chole Kulche – ₹120
+* Bread Pakora Chaat – ₹80
+* Maggi Chaat – ₹90
+* Egg Chaat – ₹100
+* Chicken Chaat – ₹140
+* Fish Chaat – ₹160
+
+---
+
+# 🎂 **Baking / Desserts / Combos (Average Pricing)**
+
+* Cakes: ₹120–₹220 per slice
+* Cupcakes: ₹80–₹150
+* Cookies: ₹60–₹120
+* Pastries: ₹120–₹200
+* Baked items: ₹100–₹250
+* Combo Meals: ₹150–₹400
+
+---
+
+
+Here are **realistic Indian restaurant prices (₹)** for your **Soups, Salads, and Combo Meals (25 each)** 👇
+
+---
+
+# 🥣 **Soups (₹ Prices)**
+
+1. Tomato Soup – ₹100
+2. Sweet Corn Soup – ₹110
+3. Hot and Sour Soup – ₹120
+4. Manchow Soup – ₹120
+5. Veg Clear Soup – ₹90
+6. Chicken Clear Soup – ₹120
+7. Chicken Sweet Corn Soup – ₹130
+8. Mushroom Soup – ₹130
+9. Spinach Soup – ₹120
+10. Lentil Soup (Dal Soup) – ₹100
+11. Cream of Chicken Soup – ₹140
+12. Cream of Mushroom Soup – ₹140
+13. Broccoli Soup – ₹140
+14. Carrot Ginger Soup – ₹120
+15. Pumpkin Soup – ₹120
+16. Corn Cheese Soup – ₹130
+17. Noodle Soup – ₹130
+18. Egg Drop Soup – ₹120
+19. Seafood Soup – ₹180
+20. Thai Coconut Soup – ₹160
+21. Lemon Coriander Soup – ₹120
+22. Veg Manchow Soup – ₹120
+23. Chicken Hot & Sour Soup – ₹140
+24. Tomato Basil Soup – ₹120
+25. Mixed Vegetable Soup – ₹110
+
+---
+
+# 🥗 **Salads (₹ Prices)**
+
+1. Green Salad – ₹80
+2. Caesar Salad – ₹160
+3. Greek Salad – ₹150
+4. Fruit Salad – ₹120
+5. Russian Salad – ₹140
+6. Coleslaw – ₹100
+7. Sprouts Salad – ₹120
+8. Corn Salad – ₹110
+9. Pasta Salad – ₹140
+10. Potato Salad – ₹120
+11. Cucumber Salad – ₹80
+12. Beetroot Salad – ₹100
+13. Carrot Salad – ₹90
+14. Chickpea Salad – ₹130
+15. Quinoa Salad – ₹180
+16. Chicken Salad – ₹180
+17. Tuna Salad – ₹200
+18. Egg Salad – ₹130
+19. Paneer Salad – ₹160
+20. Avocado Salad – ₹200
+21. Waldorf Salad – ₹180
+22. Mixed Bean Salad – ₹140
+23. Caprese Salad – ₹180
+24. Spinach Salad – ₹140
+25. Lentil Salad – ₹130
+
+---
+
+# 🍱 **Combo Meals (₹ Prices)**
+
+### 🍛 Indian Combos
+
+1. Veg Thali – ₹200
+2. Mini Thali – ₹150
+3. South Indian Thali – ₹180
+4. North Indian Thali – ₹220
+5. Paneer Butter Masala + Naan Combo – ₹260
+6. Dal Makhani + Jeera Rice Combo – ₹220
+7. Chole + Bhature Combo – ₹180
+8. Rajma + Rice Combo – ₹160
+9. Kadhi Chawal Combo – ₹150
+10. Veg Biryani + Raita Combo – ₹220
+11. Chicken Biryani + Raita Combo – ₹260
+12. Butter Chicken + Naan Combo – ₹300
+13. Fish Curry + Rice Combo – ₹280
+
+---
+
+### 🍔 Fast Food Combos
+
+14. Burger + Fries + Coke Combo – ₹180
+15. Pizza + Garlic Bread + Coke Combo – ₹260
+16. Sandwich + Fries + Juice Combo – ₹180
+17. Hot Dog + Fries Combo – ₹160
+18. Wrap + Soft Drink Combo – ₹170
+
+---
+
+### 🍜 Indo-Chinese Combos
+
+19. Fried Rice + Manchurian Combo – ₹200
+20. Noodles + Chilli Chicken Combo – ₹240
+21. Noodles + Chilli Paneer Combo – ₹220
+22. Schezwan Rice + Chicken Combo – ₹240
+
+---
+
+### 🍳 Breakfast Combos
+
+23. Idli + Vada + Sambar Combo – ₹120
+24. Dosa + Coffee Combo – ₹140
+25. Omelette + Toast + Juice Combo – ₹160
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
